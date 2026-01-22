@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple CRUD App</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        input {
+            padding: 6px;
+            margin: 5px;
+        }
+        button {
+            padding: 6px 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+
+<h2>CRUD Application</h2>
+
+<input type="hidden" id="editIndex">
+
+<input type="text" id="name" placeholder="Enter name">
+<input type="email" id="email" placeholder="Enter email">
+<button onclick="addUser()">Save</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+</table>
+
+<script>
+    let users = [];
+
+    function addUser() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let editIndex = document.getElementById("editIndex").value;
+
+        if (name === "" || email === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        if (editIndex === "") {
+            // CREATE
+            users.push({ name, email });
+        } else {
+            // UPDATE
+            users[editIndex] = { name, email };
+            document.getElementById("editIndex").value = "";
+        }
+
+        clearForm();
+        displayUsers();
+    }
+
+    function displayUsers() {
+        let table = "";
+        users.forEach((user, index) => {
+            table += `
+                <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>
+                        <button onclick="editUser(${index})">Edit</button>
+                        <button onclick="deleteUser(${index})">Delete</button>
+                    </td>
+                </tr>
+            `;
+        });
+        document.getElementById("userTable").innerHTML = table;
+    }
+
+    function editUser(index) {
+        document.getElementById("name").value = users[index].name;
+        document.getElementById("email").value = users[index].email;
+        document.getElementById("editIndex").value = index;
+    }
+
+    function deleteUser(index) {
+        users.splice(index, 1);
+        displayUsers();
+    }
+
+    function clearForm() {
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+    }
+</script>
+
+</body>
+</html>
